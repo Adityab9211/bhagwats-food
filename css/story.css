@@ -1,0 +1,127 @@
+.story-page {
+  --story-measure: 44rem;
+}
+
+.story-page .story-opening {
+  padding-block: clamp(1.8rem, 4.1vw, 3.65rem) clamp(1.85rem, 4vw, 3.15rem);
+  text-align: center;
+}
+
+.story-page .story-opening h1 {
+  margin: .42rem auto .55rem;
+  max-width: 24ch;
+  font-size: clamp(2.65rem, 5.1vw, 4.9rem);
+}
+
+.story-page .story-opening .marathi {
+  margin-bottom: .25rem;
+}
+
+.story-page :is(.story-reading, .story-values, .story-finale) {
+  max-width: var(--story-measure);
+}
+
+.story-page .story-founder {
+  border-top: 1px solid var(--line);
+  padding-top: clamp(1.25rem, 3vw, 2rem);
+}
+
+.story-page .story-founder h2 {
+  margin-block: .25rem .45rem;
+}
+
+.story-page .story-founder-context {
+  font-size: .9rem;
+}
+
+.story-page .story-founder blockquote {
+  margin-top: .9rem;
+  font: italic 500 clamp(1.6rem, 2.6vw, 2.25rem)/1.22 var(--serif);
+}
+
+.story-page .story-chapters {
+  display: grid;
+  gap: clamp(1.35rem, 2.8vw, 2rem);
+  margin-top: clamp(1.65rem, 3.5vw, 2.65rem);
+}
+
+.story-page .story-date {
+  color: var(--gold);
+  font-size: .75rem;
+  font-weight: 750;
+  letter-spacing: .07em;
+}
+
+.story-page .story-chapters h3 {
+  margin-block: .22rem .45rem;
+  text-wrap: initial;
+}
+
+.story-page .story-chapters p + p {
+  margin-top: .6rem;
+}
+
+.story-page .story-photo {
+  margin-top: .9rem;
+}
+
+.story-page .story-values {
+  margin-top: clamp(1.65rem, 3.5vw, 2.5rem);
+  padding-top: clamp(1.1rem, 2.6vw, 1.75rem);
+  border-top: 1px solid var(--line);
+}
+
+.story-page .story-values h2 {
+  font-size: clamp(1.9rem, 3.3vw, 2.75rem);
+}
+
+.story-page .story-values-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(.65rem, 2.5vw, 1.75rem);
+  margin-top: .85rem;
+}
+
+.story-page .story-values-list h3 {
+  font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+}
+
+.story-page .story-values-list p {
+  margin-top: .28rem;
+  font-size: clamp(.78rem, 1.5vw, .88rem);
+}
+
+.story-page .story-finale {
+  padding-block: clamp(1.75rem, 4vw, 3.1rem);
+  text-align: center;
+}
+
+.story-page .story-finale h2 {
+  max-width: 23ch;
+  margin-inline: auto;
+  font-size: clamp(2rem, 4vw, 3.45rem);
+}
+
+.story-page .story-finale .actions {
+  justify-content: center;
+  gap: .6rem .8rem;
+  margin-top: .85rem;
+}
+@media (min-width: 48rem) {
+  .story-page .story-opening {
+    padding-block-end: 2.25rem;
+  }
+
+  .story-page .story-chapters {
+    gap: 1.55rem;
+    margin-top: 2rem;
+  }
+
+  .story-page .story-photo {
+    max-width: 36rem;
+  }
+
+  .story-page .story-finale {
+    padding-block: 2rem;
+  }
+}
