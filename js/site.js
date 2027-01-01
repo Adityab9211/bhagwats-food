@@ -160,6 +160,25 @@ for (const form of document.querySelectorAll("[data-enquiry]")) {
   const destination = draft.querySelector("a");
   const requiredText = form.querySelectorAll("input[type=text][required], textarea[required]");
   const eventDate = form.querySelector("input[type=date]");
+  const phone = form.querySelector("[data-phone]");
+  const phoneError = phone && document.getElementById(phone.getAttribute("aria-describedby").split(" ").at(-1));
+  let showPhoneError = false;
+
+  function validatePhone() {
+    if (!phone) return;
+    const value = phone.value.trim();
+    const digits = value.replace(/\D/g, "").length;
+    let error = "";
+    if (!value) {
+      error = "Enter your phone number.";
+    } else if (digits < 7 || digits > 15 || !/^\+?(?:[\d -]|\(\d+\))+$/u.test(value)) {
+      error = "Enter a phone number with 7 to 15 digits. A leading +, spaces, brackets and hyphens are accepted.";
+    }
+    phone.setCustomValidity(error);
+    if (showPhoneError && error) phone.setAttribute("aria-invalid", "true");
+    else phone.removeAttribute("aria-invalid");
+    phoneError.textContent = showPhoneError ? error : "";
+  }
 
   function validate() {
     requiredText.forEach((field) => {
@@ -170,10 +189,15 @@ for (const form of document.querySelectorAll("[data-enquiry]")) {
       const localDate = new Date(today.getTime() - today.getTimezoneOffset() * 60000);
       eventDate.min = localDate.toISOString().slice(0, 10);
     }
+    validatePhone();
   }
 
   validate();
   form.querySelector("fieldset").disabled = false;
+  phone?.addEventListener("invalid", () => {
+    showPhoneError = true;
+    validatePhone();
+  });
   form.addEventListener("input", () => {
     validate();
     draft.hidden = true;
